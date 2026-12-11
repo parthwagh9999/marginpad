@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>MarginPad</title><link rel="stylesheet" href="sidepanel.css"></head>
+<body>
+  <div class="app sidepanel">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div><h1>MarginPad</h1><span class="sub" id="saveStatus">Saved locally</span></div>
+      </div>
+      <div class="row" style="gap:6px">
+        <button class="btn" id="newBtn" style="padding:5px 10px">+ Note</button>
+        <button class="btn" id="modeBtn" style="padding:5px 10px">Preview</button>
+      </div>
+    </header>
+
+    <div class="row" style="gap:6px">
+      <input class="input" id="noteSearchInp" placeholder="Filter notes..." style="padding:6px 10px;font-size:12px">
+      <label class="row" style="gap:4px;font-size:11px;color:var(--muted);flex-shrink:0;cursor:pointer" title="Auto-switch to pinned note when visiting matching site">
+        <input type="checkbox" id="autoSwitchChk" checked>
+        <span>Auto-pin</span>
+      </label>
+    </div>
+
+    <div class="row" id="pinnedBanner" style="display:none;padding:7px 10px;border-radius:10px;background:var(--primary-soft);border:1px solid var(--primary)">
+      <span id="pinnedBannerTxt" class="truncate" style="font-size:11.5px;font-weight:600;color:var(--primary)"></span>
+      <button class="btn btn-primary" id="switchPinnedBtn" style="padding:3px 9px;font-size:11px;flex-shrink:0">Switch</button>
+    </div>
+
+    <div class="row" style="gap:6px">
+      <select class="input" id="noteSelect" style="flex:1"></select>
+      <button class="btn" id="renameBtn" title="Rename current note" style="padding:6px 8px">✎</button>
+      <button class="btn" id="pinSiteBtn" title="Link note to current website" style="padding:6px 9px">Pin</button>
+      <button class="btn" id="clipBtn" title="Clip current page link" style="padding:6px 9px">Clip</button>
+      <button class="btn btn-ghost" id="delNoteBtn" title="Delete current note" style="padding:6px 8px">🗑</button>
+    </div>
+
+    <div class="row" id="newNoteBar" style="display:none">
+      <input class="input" id="newNoteTitle" placeholder="New note title...">
+      <button class="btn btn-primary" id="createNoteBtn">Create</button>
+      <button class="btn" id="cancelNoteBtn">✕</button>
+    </div>
+
+    <div class="row" id="renameNoteBar" style="display:none">
+      <input class="input" id="renameNoteInp" placeholder="Rename note...">
+      <button class="btn btn-primary" id="saveRenameBtn">Save</button>
+      <button class="btn" id="cancelRenameBtn">✕</button>
+    </div>
+
+    <textarea class="editor" id="editor" placeholder="Write in Markdown...&#10;&#10;Tip: Type numbers or math (e.g. 12.50 + 4) on lines and write =sum on the next line to auto-total!"></textarea>
+    <div class="preview" id="preview" style="display:none"></div>
+
+    <footer class="footer" style="flex-wrap:wrap;gap:6px">
+      <span class="tabular" id="wordMeta">0 words</span>
+      <div class="row-wrap" style="gap:4px">
+        <button class="btn btn-ghost" id="copyBtn" style="padding:4px 7px;font-size:11px">Copy MD</button>
+        <button class="btn btn-ghost" id="dlBtn" style="padding:4px 7px;font-size:11px">Save .md</button>
+        <button class="btn btn-ghost" id="exportJsonBtn" style="padding:4px 7px;font-size:11px">Backup JSON</button>
+        <button class="btn btn-ghost" id="importJsonBtn" style="padding:4px 7px;font-size:11px">Import</button>
+        <input type="file" id="importFileInp" accept=".json,application/json" style="display:none">
+        <button class="btn btn-ghost" id="clearNoteBtn" style="padding:4px 7px;font-size:11px">Clear Note</button>
+        <button class="btn btn-ghost" id="clearAllBtn" style="padding:4px 7px;font-size:11px">Clear All</button>
+      </div>
+    </footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
