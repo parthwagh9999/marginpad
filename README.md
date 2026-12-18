@@ -6,6 +6,16 @@
 
 ![MarginPad Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Markdown Scratchpad | 2. Live Math + Preview |
+| :---: | :---: |
+| ![1. Markdown Scratchpad](docs/01-overview.png)<br>_Side-panel Markdown editor with multi-note tabs and auto-save._ | ![2. Live Math + Preview](docs/02-action.png)<br>_Inline =sum evaluates totals inside rendered Markdown previews._ |
+
+| 3. Site Pin & Web Clipping | 4. Export & Note Reset |
+| :---: | :---: |
+| ![3. Site Pin & Web Clipping](docs/03-controls.png)<br>_Pin notes to domains and clip URL/quotes with one click._ | ![4. Export & Note Reset](docs/04-result.png)<br>_Download .md notes or remove notes cleanly._ |
+
 ## Overview
 Persistent auto-saving Markdown scratchpad in Chrome's Side Panel with page clipping and site-pinned notes. Built using `Chrome Side Panel, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -53,6 +63,10 @@ background.js
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
